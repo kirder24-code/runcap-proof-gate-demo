@@ -1,0 +1,12 @@
+# Trust surface for the Runcap Proof Gate.
+# These paths decide what the gate trusts: the workflow that runs the judge,
+# the mission policy, and the verifier. A candidate PR that touches any of them
+# must be approved by a human CODEOWNER.
+#
+# IMPORTANT: this file alone does NOT enforce review. A real consumer must also
+# turn on branch protection or a ruleset that requires CODEOWNER review, requires
+# the "Runcap adjudicate" check, dismisses stale approvals on new commits, and
+# allows no merge bypass for ordinary authors.
+/.github/workflows/ @kirder24-code
+/.runcap/ @kirder24-code
+/scripts/verify.mjs @kirder24-code

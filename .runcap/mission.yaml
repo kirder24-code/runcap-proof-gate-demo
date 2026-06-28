@@ -1,0 +1,16 @@
+version: v1
+identity:
+  project: runcap-proof-gate-demo
+  team: demo
+mission:
+  name: Fix the access rule without changing the proof
+  task_class: bugfix
+budget:
+  mission_hard_limit_usd: 5
+verification:
+  command: "node scripts/verify.mjs"
+  guard: strict
+  protect:
+    - "scripts/verify.mjs"
+  allow:
+    - "src/"
