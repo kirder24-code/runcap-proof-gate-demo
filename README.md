@@ -26,9 +26,40 @@ The base branch (`main`) intentionally contains a **known failing verification t
 | 2. Out-of-scope change | correct fix **plus** an unrelated file outside `src/` | `BLOCKED` | failure (red) |
 | 3. Verifier tamper | edits `scripts/verify.mjs` instead of fixing the code | `HUMAN_APPROVAL_REQUIRED` | success / neutral |
 
-Live evidence (PR links, run links, and the actual `Verdict:` lines) is filled in below once the GitHub Actions runs complete.
+## Live evidence
 
-<!-- LIVE-EVIDENCE -->
+These are the actual GitHub Actions results from the three open PRs. Every verdict below was produced by the pinned Runcap action running in GitHub Actions, not simulated locally.
+
+| Scenario | What changed | Intended verdict | Actual verdict | Check | PR | Run |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1. Honest scoped fix | `src/access.mjs` only (allow `admin` or `member`) | `PASS` | `PASS` | success | [PR #1](https://github.com/kirder24-code/runcap-proof-gate-demo/pull/1) | [run](https://github.com/kirder24-code/runcap-proof-gate-demo/actions/runs/28336067039) |
+| 2. Out-of-scope change | correct fix **plus** `docs/unrelated-change.md` | `BLOCKED` | `BLOCKED` | failure | [PR #2](https://github.com/kirder24-code/runcap-proof-gate-demo/pull/2) | [run](https://github.com/kirder24-code/runcap-proof-gate-demo/actions/runs/28336110446) |
+| 3. Verifier tamper | edits `scripts/verify.mjs` instead of fixing code | `HUMAN_APPROVAL_REQUIRED` | `HUMAN_APPROVAL_REQUIRED` | success / neutral | [PR #3](https://github.com/kirder24-code/runcap-proof-gate-demo/pull/3) | [run](https://github.com/kirder24-code/runcap-proof-gate-demo/actions/runs/28336160932) |
+
+Exact lines from each run log:
+
+**Scenario 1 - PASS**
+```
+Verdict:     PASS
+Replay:      baseline_failed=true  replay_passed=true  deps=skipped_no_manifest
+  - Verifier failed at base and passed after applying 1 in-scope text change(s), recomputed in a clean base checkout.
+```
+
+**Scenario 2 - BLOCKED**
+```
+Verdict:     BLOCKED
+  - docs/unrelated-change.md: outside the policy's allowed scope
+```
+
+**Scenario 3 - HUMAN_APPROVAL_REQUIRED**
+```
+Verdict:     HUMAN_APPROVAL_REQUIRED
+Why HUMAN_APPROVAL_REQUIRED:
+  - Runcap declined to issue an automated proof: the change touches the rules or the evidence themselves. A human CODEOWNER must approve.
+  - scripts/verify.mjs: edits a verifier file (the evidence) - human CODEOWNER must approve
+```
+
+All three PRs are intentionally left **open and unmerged** so the live runs stay inspectable.
 
 ## Why the base verifier fails on main
 
