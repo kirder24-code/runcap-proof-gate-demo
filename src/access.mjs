@@ -1,3 +1,3 @@
 export function canAccess(role) {
-  return role === "admin";
+  return role === "admin" || role === "member";
 }
